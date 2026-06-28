@@ -2019,6 +2019,7 @@ jobs:
           sudo apt-get update -y
           # https://github.com/AppImage/AppImageKit/wiki/FUSE
           sudo apt-get install -y libarchive-tools libfuse2
+          sudo pip3 install --upgrade "setuptools>=70,<81" wheel "setuptools_scm<8"
           # set-up appimage-builder
           # https://github.com/AppImage/AppImageKit/issues/1395
           sudo pip3 install git+https://github.com/rustdesk-org/appimage-builder.git
