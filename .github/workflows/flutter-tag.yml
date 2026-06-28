@@ -7,6 +7,10 @@ permissions:
 on:
   workflow_dispatch:
     inputs:
+      release_tag:
+        description: "Release 名称/标签（默认版本号+日期）"
+        type: string
+        default: "rustdesk-1.4.8-20260628-2325"
       build_windows_x64:
         description: "Windows 64 位"
         type: boolean
@@ -60,7 +64,7 @@ jobs:
     secrets: inherit
     with:
       upload-artifact: true
-      upload-tag: ${{ github.ref_name }}
+      upload-tag: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}
       build_windows_x64: ${{ github.event_name != 'workflow_dispatch' || inputs.build_windows_x64 }}
       build_windows_x86: ${{ github.event_name != 'workflow_dispatch' || inputs.build_windows_x86 }}
       build_android: ${{ github.event_name != 'workflow_dispatch' || inputs.build_android }}
